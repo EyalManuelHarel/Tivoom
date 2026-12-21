@@ -3,15 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>איפה הנסיעה שלי?</title>
+    <title>Tivoom</title>
     <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>איפה הנסיעה שלי?</h1>
+    <header class="top-bar">
+        <img src="../Resources/logo.png" alt="Logo" class="logo">
+        <h1>Tivoom</h1>
+    </header>
     <h2>מצא את הנסיעה שלך במהירות ללא פרסומות (אהמ מוביט)</h2>
-    <input id="searchInput" type="text" placeholder="הכנס שם או מספר תחנה">
-    <button id="searchButton" disabled="true">חפש</button>
+    <div class="tabs">
+        <button class="tab">תכנון מסלול</button>
+        <button class="tab active">תחנות</button>
+        <button class="tab">קווים</button>
+    </div>
+    <div>
+        <input id="searchInput" type="text" placeholder="הכנס שם או מספר תחנה">
+        <button id="searchButton" disabled="true">חפש</button>
+    </div>
     <ul id="stopsResultList">
     </ul>
 </body>

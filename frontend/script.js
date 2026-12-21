@@ -200,3 +200,11 @@ function displayStops(stopsToShow) { // Display the search results in the result
         stopsResultList.appendChild(li);
     }
 }
+
+const tabs = document.querySelectorAll('.tab'); // tabs actions
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active')); // deselect all tabs
+    tab.classList.add('active');                     // select the clicked tab
+  });
+});
