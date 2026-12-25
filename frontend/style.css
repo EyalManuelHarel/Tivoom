@@ -5,7 +5,7 @@ body {
 }
 
 h1 {
-  font-family: 'Shantell Sans';
+  font-family: 'DM Serif Display', serif;
   font-size: 2rem;
   font-weight: 700;
   margin: 0;
@@ -38,7 +38,7 @@ ul {
 }
 
 .logo {
-  width: 60px;
+  width: 40px;
   height: auto;
 }
 
