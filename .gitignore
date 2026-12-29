@@ -2,6 +2,9 @@
 mdb-*
 .DS_Store
 gtfs.zip
+CLAUDE.local.md
+node_modules/
+frontend/script.js
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

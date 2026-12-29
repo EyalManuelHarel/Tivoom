@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- background: the same navy as the top bar -->
+  <rect width="48" height="48" rx="11" fill="#14264b"/>
+  <g fill="#ffc42e">
+    <!-- mirrors, wheels, body -->
+    <rect x="5.5" y="17" width="3.5" height="9" rx="1.75"/>
+    <rect x="39" y="17" width="3.5" height="9" rx="1.75"/>
+    <rect x="13" y="34" width="6" height="8" rx="2"/>
+    <rect x="29" y="34" width="6" height="8" rx="2"/>
+    <rect x="10" y="7" width="28" height="31" rx="7"/>
+  </g>
+  <g fill="#14264b">
+    <!-- destination sign, windshield, headlights -->
+    <rect x="18" y="10.5" width="12" height="2.5" rx="1.25"/>
+    <rect x="14" y="16" width="20" height="11.5" rx="3"/>
+    <circle cx="16.5" cy="32.5" r="2"/>
+    <circle cx="31.5" cy="32.5" r="2"/>
+  </g>
+</svg>

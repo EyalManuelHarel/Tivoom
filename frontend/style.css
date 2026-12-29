@@ -1,84 +1,354 @@
+/* ---------- 1. Design tokens: every color and size that repeats ---------- */
+
+:root {
+  --navy: #14264b;           /* the brand color: top bar, search area, titles */
+  --navy-light: #24396a;     /* a lighter navy, for surfaces on top of the navy */
+  --yellow: #ffc42e;         /* the action color: "click here" */
+  --yellow-hover: #ffd566;
+  --text: #1b2740;
+  --text-soft: #566279;      /* less important text */
+  --on-navy-soft: #c3cde2;   /* less important text on navy */
+  --line: #e2e7ef;           /* thin lines between rows */
+  --radius: 10px;
+  --gap: 1rem;               /* the space between the content and the edges */
+}
+
+/* ---------- 2. Base ---------- */
+
+* {
+  box-sizing: border-box;    /* width includes the padding and the border */
+}
+
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  text-align: center;
-  background-color: #e6faff;
-}
-
-h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 2rem;
-  font-weight: 700;
+  font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: white;
   margin: 0;
+
+  /* phones: one column, and the map and the results share the space that's left */
+  display: grid;
+  grid-template-areas:
+    "top"
+    "search"
+    "map"
+    "results";
+  grid-template-columns: minmax(0, 1fr);  /* the column can't become wider than the screen */
+  grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr);
+  height: 100vh;             /* for old browsers that don't know dvh */
+  height: 100dvh;            /* the visible height, also when a phone shows its address bar */
 }
 
-h2 {
-  font-size: 2rem;
-  margin-top: 9rem;
-  margin-bottom: 3rem;
+h1,
+p {
+  margin: 0;
 }
 
 input,
 button {
-  font-size: 1.25rem;
-  padding: 0.5em;
+  font: inherit;             /* inputs and buttons don't take the page's font by default */
 }
 
-button:disabled {
-  cursor: not-allowed;
+/* no ring around the focused element (without this rule, the browser draws its own) */
+:focus-visible {
+  outline: none;
 }
 
-button:enabled {
-  cursor: pointer;
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;      /* the icon takes the color of the text next to it */
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-ul {
-  padding: 0;
-  list-style-position: inside;
-  font-size: 1.5rem;
+/* ---------- 3. Top bar ---------- */
+
+/* a shadow with no blur: the navy continues past the right edge, so no white strip can show there */
+.top-bar,
+.search {
+  box-shadow: 1rem 0 0 var(--navy);
+}
+
+.top-bar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem var(--gap);
+  color: white;
+  background-color: var(--navy);
 }
 
 .logo {
   width: 40px;
-  height: auto;
+  height: 40px;
 }
 
-.top-bar {
-  display: flex;             /* puts the logo and the h1 side by side */
-  justify-content: center;   /* centers them horizontally */
-  align-items: center;       /* lines them up vertically */
-  gap: 0.5rem;               /* the space between the logo and the h1 */
-  direction: ltr;            /* logo on the left, h1 on its right */
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 0.8rem 0;
-  background-color: #e6faff;
-  z-index: 10;
-  border-radius: 0 0 50px 50px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tagline {
+  margin-inline-start: auto; /* takes all the free space, so the text moves to the far end */
+  font-size: 0.9rem;
+  color: var(--on-navy-soft);
+}
+
+.tagline-source {
+  display: none;             /* no room for it on a phone */
+}
+
+/* ---------- 4. Search ---------- */
+
+.search {
+  grid-area: search;
+  padding: 0 var(--gap) 1.25rem;
+  color: white;
+  background-color: var(--navy);
 }
 
 .tabs {
-  display: inline-flex;      /* lines the tabs up in a row */
-  gap: 0.25rem;              /* space between the tabs */
-  padding: 0.25rem;
-  background-color: #cceff7; /* a slightly darker shade behind the tabs */
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;          /* the space between the active tab and the edge of the pill */
+  margin-top: 0.4rem;
+  background-color: var(--navy-light);
   border-radius: 999px;      /* very rounded corners, a pill shape */
-  margin-bottom: 2rem;
 }
 
 .tab {
-  font-size: 1.1rem;
-  padding: 0.5rem 5rem;
+  flex: auto;                /* each tab fits its text, and they split the leftover space equally */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--on-navy-soft);
+  background-color: transparent;
   border: none;
   border-radius: 999px;
-  background-color: transparent;
-  cursor: pointer;           /* shows the hand cursor */
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.tab:hover {
+  color: white;
 }
 
 .tab.active {
+  color: var(--navy);
   background-color: white;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-  font-weight: bold;
+}
+
+.search-title {
+  display: block;
+  margin: 1rem 0 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#searchInput {
+  flex: 1;
+  min-width: 0;              /* lets the input shrink on narrow screens */
+  height: 3rem;
+  padding: 0 0.9rem;
+  color: var(--text);
+  background-color: white;
+  border: none;
+  border-radius: var(--radius);
+}
+
+#searchInput::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
+}
+
+#searchButton {
+  height: 3rem;
+  padding: 0 1.4rem;
+  font-weight: 600;
+  color: var(--navy);
+  background-color: var(--yellow);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+#searchButton:hover {
+  background-color: var(--yellow-hover);
+}
+
+/* quiet until there is something to search, then it turns yellow */
+#searchButton:disabled {
+  color: var(--on-navy-soft);
+  background-color: var(--navy-light);
+  cursor: not-allowed;
+}
+
+/* ---------- 5. Results ---------- */
+
+.results {
+  grid-area: results;
+  overflow-y: auto;          /* only the list scrolls, the search stays in place */
+}
+
+#stopsResultList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#stopsResultList li {
+  padding: 0.85rem var(--gap);
+  padding-inline-start: 3.5rem;          /* room for the pin */
+  background: url("Resources/pin.svg") no-repeat right var(--gap) center / 24px auto;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+/* ready for later: the parts of a stop, once each one has its own element inside the li */
+.stop-name {
+  display: block;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.stop-code,
+.stop-address {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.stop-code {
+  font-weight: 600;
+  margin-inline-end: 0.5rem;
+}
+
+/* no pins on the map = nothing was found, so the message gets no pin either */
+body:has(.leaflet-marker-pane:empty) #stopsResultList li {
+  padding: 2rem var(--gap);
+  text-align: center;
+  font-weight: 600;
+  background: none;
+  border: none;
+}
+
+/* the hint shows only while the list right before it is empty */
+.empty-state {
+  display: none;
+  padding: 1.25rem var(--gap);
+  color: var(--text-soft);
+}
+
+#stopsResultList:empty + .empty-state {
+  display: block;
+}
+
+.empty-title {
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.empty-state strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------- 6. Map (the .leaflet-... elements are created by Leaflet) ---------- */
+
+#map {
+  grid-area: map;
+  z-index: 0;                /* keeps Leaflet's layers inside the map */
+  font-family: inherit;
+  background-color: #eef0ee; /* seen for a moment while the tiles load */
+}
+
+/* calmer map colors, so the pins stand out */
+.leaflet-tile {
+  filter: saturate(0.55) brightness(1.04);
+}
+
+/* our pin instead of Leaflet's blue one. Leaflet writes the size and the margins
+   inside the element itself, and only !important wins over that */
+.leaflet-marker-icon {
+  object-position: -100px 0;       /* pushes the blue picture out of its own box */
+  background: url("Resources/pin.svg") center / contain no-repeat;
+  width: 32px !important;
+  height: 42px !important;
+  margin-left: -16px !important;   /* half the width and the full height: */
+  margin-top: -42px !important;    /* the tip of the pin sits on the stop */
+}
+
+.leaflet-marker-shadow {
+  display: none;
+}
+
+/* zoom buttons */
+.leaflet-touch .leaflet-bar,
+.leaflet-bar {
+  border: none;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(20, 38, 75, 0.3);
+}
+
+.leaflet-touch .leaflet-bar a,
+.leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  color: var(--navy);
+}
+
+/* the credit line, required by OpenStreetMap */
+.leaflet-control-attribution {
+  direction: ltr;
+}
+
+/* ---------- 7. Very small phones ---------- */
+
+@media (max-width: 359px) {
+  .tab .icon {
+    display: none;           /* the text matters more than the icon */
+  }
+}
+
+/* ---------- 8. Computers: the search and the results move beside the map ---------- */
+
+@media (min-width: 800px) {
+  body {
+    --gap: 1.5rem;
+    grid-template-areas:
+      "top     top"
+      "search  map"
+      "results map";
+    grid-template-columns: 420px minmax(0, 1fr);  /* the page is RTL, so the first column is on the right */
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .tagline-source {
+    display: inline;
+  }
+
+  .empty-state {
+    padding-block: 2rem;
+  }
 }
