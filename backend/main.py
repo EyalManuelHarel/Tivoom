@@ -2,6 +2,7 @@ import psycopg
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from psycopg.rows import dict_row
+from load_stops import FINAL_COLUMNS
 
 app = FastAPI()
 
@@ -11,10 +12,10 @@ def search_stops(q: str):
         with conn.cursor() as cur:
             cur.execute(
                 """
-                SELECT stop_id, stop_code, stop_name, stop_desc, stop_lat, stop_lon, location_type, parent_station
+                SELECT """ + ", ".join(FINAL_COLUMNS) + """
                 FROM stops
                 WHERE location_type = 0
-                  AND (stop_name ILIKE %s OR stop_code = %s OR stop_desc ILIKE %s)
+                  AND (stop_name ILIKE %s OR stop_code = %s OR stop_street ILIKE %s)
                 ORDER BY stop_name
                 LIMIT 50
                 """,

@@ -3,7 +3,10 @@ interface Stop {
     stop_id: number;
     stop_code: string | null;
     stop_name: string;
-    stop_desc: string | null;
+    stop_street: string | null;
+    stop_city: string | null;
+    stop_platform: string | null;
+    stop_floor: string | null;
     stop_lat: number;
     stop_lon: number;
     location_type: number;
@@ -71,7 +74,7 @@ function displayStops(stopsToShow: Stop[]): void { // Display the search results
     }
     for (const stop of stopsToShow) {
         const li = document.createElement("li");
-        li.textContent = stop.stop_name + " - " + stop.stop_code + ": " + stop.stop_desc;
+        li.textContent = stop.stop_name + " - " + stop.stop_code + " - " + stop.stop_street + " - " + stop.stop_city + " - " + stop.stop_platform + " - " + stop.stop_floor;
         stopsResultList.appendChild(li);
     }
 }
